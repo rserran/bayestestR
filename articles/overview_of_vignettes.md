@@ -32,11 +32,17 @@ All package vignettes are available at
   (pd)](https://easystats.github.io/bayestestR/articles/probability_of_direction.html)
 - [Bayes
   Factors](https://easystats.github.io/bayestestR/articles/bayes_factors.html)
+- [Overview of Indices and Tests by
+  Hypothesis](https://easystats.github.io/bayestestR/articles/tests_overview.html)
+- [Using bayestestR with Non-Bayesian
+  Draws](https://easystats.github.io/bayestestR/articles/non_bayesian_draws.html)
 
 ## In-Depths
 
 - [Comparison of
   Point-Estimates](https://easystats.github.io/bayestestR/articles/web_only/indicesEstimationComparison.html)
+- [Sensitivity of Indices to the
+  Prior](https://easystats.github.io/bayestestR/articles/web_only/priorSensitivity.html)
 - [Indices of Effect Existence and Significance in the Bayesian
   Framework](https://www.frontiersin.org/articles/10.3389/fpsyg.2019.02767/full)
 - [Mediation Analysis using Bayesian Regression

@@ -221,6 +221,15 @@ to match the `posterior`-type input:
     [`unupdate()`](https://easystats.github.io/bayestestR/reference/unupdate.md)
     is called internally (not supported for `brmsfit_multiple` model).
 
+    - A special case is `brmsfit` model with fit with
+      `sample_prior = "yes"`: stored prior draws are used when they can
+      be matched to requested parameters. Note that Bayes factors are
+      *not* estimated for parameters with improper priors and the
+      overall intercept (see
+      [`brms::brm()`](https://paulbuerkner.com/brms/reference/brm.html)) -
+      which they shouldn't be estimated for anyway. (Not supported for
+      [`bayesfactor_restricted()`](https://easystats.github.io/bayestestR/reference/bayesfactor_restricted.md).)
+
 - **Output from a `{marginaleffects}` function** - `prior` should also
   be *an equivalent output* from a `{marginaleffects}` function based on
   a prior-model (See
@@ -270,8 +279,8 @@ stan_model <- stan_lmer(extra ~ group + (1 | ID), data = sleep)
 #> 
 #> SAMPLING FOR MODEL 'continuous' NOW (CHAIN 1).
 #> Chain 1: 
-#> Chain 1: Gradient evaluation took 4.7e-05 seconds
-#> Chain 1: 1000 transitions using 10 leapfrog steps per transition would take 0.47 seconds.
+#> Chain 1: Gradient evaluation took 2.9e-05 seconds
+#> Chain 1: 1000 transitions using 10 leapfrog steps per transition would take 0.29 seconds.
 #> Chain 1: Adjust your expectations accordingly!
 #> Chain 1: 
 #> Chain 1: 
@@ -288,15 +297,15 @@ stan_model <- stan_lmer(extra ~ group + (1 | ID), data = sleep)
 #> Chain 1: Iteration: 1800 / 2000 [ 90%]  (Sampling)
 #> Chain 1: Iteration: 2000 / 2000 [100%]  (Sampling)
 #> Chain 1: 
-#> Chain 1:  Elapsed Time: 0.103 seconds (Warm-up)
-#> Chain 1:                0.104 seconds (Sampling)
-#> Chain 1:                0.207 seconds (Total)
+#> Chain 1:  Elapsed Time: 0.137 seconds (Warm-up)
+#> Chain 1:                0.085 seconds (Sampling)
+#> Chain 1:                0.222 seconds (Total)
 #> Chain 1: 
 #> 
 #> SAMPLING FOR MODEL 'continuous' NOW (CHAIN 2).
 #> Chain 2: 
-#> Chain 2: Gradient evaluation took 1.1e-05 seconds
-#> Chain 2: 1000 transitions using 10 leapfrog steps per transition would take 0.11 seconds.
+#> Chain 2: Gradient evaluation took 4.5e-05 seconds
+#> Chain 2: 1000 transitions using 10 leapfrog steps per transition would take 0.45 seconds.
 #> Chain 2: Adjust your expectations accordingly!
 #> Chain 2: 
 #> Chain 2: 
@@ -313,15 +322,15 @@ stan_model <- stan_lmer(extra ~ group + (1 | ID), data = sleep)
 #> Chain 2: Iteration: 1800 / 2000 [ 90%]  (Sampling)
 #> Chain 2: Iteration: 2000 / 2000 [100%]  (Sampling)
 #> Chain 2: 
-#> Chain 2:  Elapsed Time: 0.114 seconds (Warm-up)
-#> Chain 2:                0.09 seconds (Sampling)
-#> Chain 2:                0.204 seconds (Total)
+#> Chain 2:  Elapsed Time: 0.152 seconds (Warm-up)
+#> Chain 2:                0.113 seconds (Sampling)
+#> Chain 2:                0.265 seconds (Total)
 #> Chain 2: 
 #> 
 #> SAMPLING FOR MODEL 'continuous' NOW (CHAIN 3).
 #> Chain 3: 
-#> Chain 3: Gradient evaluation took 1.1e-05 seconds
-#> Chain 3: 1000 transitions using 10 leapfrog steps per transition would take 0.11 seconds.
+#> Chain 3: Gradient evaluation took 1.5e-05 seconds
+#> Chain 3: 1000 transitions using 10 leapfrog steps per transition would take 0.15 seconds.
 #> Chain 3: Adjust your expectations accordingly!
 #> Chain 3: 
 #> Chain 3: 
@@ -338,15 +347,15 @@ stan_model <- stan_lmer(extra ~ group + (1 | ID), data = sleep)
 #> Chain 3: Iteration: 1800 / 2000 [ 90%]  (Sampling)
 #> Chain 3: Iteration: 2000 / 2000 [100%]  (Sampling)
 #> Chain 3: 
-#> Chain 3:  Elapsed Time: 0.112 seconds (Warm-up)
-#> Chain 3:                0.085 seconds (Sampling)
-#> Chain 3:                0.197 seconds (Total)
+#> Chain 3:  Elapsed Time: 0.147 seconds (Warm-up)
+#> Chain 3:                0.122 seconds (Sampling)
+#> Chain 3:                0.269 seconds (Total)
 #> Chain 3: 
 #> 
 #> SAMPLING FOR MODEL 'continuous' NOW (CHAIN 4).
 #> Chain 4: 
-#> Chain 4: Gradient evaluation took 1.2e-05 seconds
-#> Chain 4: 1000 transitions using 10 leapfrog steps per transition would take 0.12 seconds.
+#> Chain 4: Gradient evaluation took 1.6e-05 seconds
+#> Chain 4: 1000 transitions using 10 leapfrog steps per transition would take 0.16 seconds.
 #> Chain 4: Adjust your expectations accordingly!
 #> Chain 4: 
 #> Chain 4: 
@@ -363,24 +372,24 @@ stan_model <- stan_lmer(extra ~ group + (1 | ID), data = sleep)
 #> Chain 4: Iteration: 1800 / 2000 [ 90%]  (Sampling)
 #> Chain 4: Iteration: 2000 / 2000 [100%]  (Sampling)
 #> Chain 4: 
-#> Chain 4:  Elapsed Time: 0.093 seconds (Warm-up)
-#> Chain 4:                0.099 seconds (Sampling)
-#> Chain 4:                0.192 seconds (Total)
+#> Chain 4:  Elapsed Time: 0.137 seconds (Warm-up)
+#> Chain 4:                0.141 seconds (Sampling)
+#> Chain 4:                0.278 seconds (Total)
 #> Chain 4: 
 si(stan_model, verbose = FALSE)
 #> Support Interval
 #> 
 #> Parameter   |    BF = 1 SI | Effects |   Component
 #> --------------------------------------------------
-#> (Intercept) | [0.48, 2.67] |   fixed | conditional
-#> group1      | [0.41, 2.79] |   fixed | conditional
+#> (Intercept) | [0.31, 2.68] |   fixed | conditional
+#> group1      | [0.42, 2.73] |   fixed | conditional
 si(stan_model, BF = 3, verbose = FALSE)
 #> Support Interval
 #> 
 #> Parameter   |    BF = 3 SI | Effects |   Component
 #> --------------------------------------------------
-#> (Intercept) | [0.80, 2.28] |   fixed | conditional
-#> group1      | [0.67, 2.44] |   fixed | conditional
+#> (Intercept) | [0.78, 2.27] |   fixed | conditional
+#> group1      | [0.74, 2.51] |   fixed | conditional
 
 # emmGrid objects
 # ---------------
@@ -391,7 +400,7 @@ si(group_diff, prior = stan_model, verbose = FALSE)
 #> 
 #> contrast        |      BF = 1 SI
 #> --------------------------------
-#> group1 - group2 | [-2.79, -0.42]
+#> group1 - group2 | [-2.76, -0.33]
 
 # brms models
 # -----------
@@ -409,11 +418,6 @@ brms_model <- suppressWarnings(brm(extra ~ group + (1 | ID),
 #> Compiling Stan program...
 #> Start sampling
 si(brms_model, verbose = FALSE)
-#> Support Interval
-#> 
-#> Parameter   |    BF = 1 SI | Effects |   Component
-#> --------------------------------------------------
-#> b_Intercept | [0.59, 2.48] |   fixed | conditional
-#> b_group1    | [0.72, 2.53] |   fixed | conditional
+#> Error in data.frame(Parameter = colnames(posterior), CI = BF, CI_low = sis[,     1], CI_high = sis[, 2], stringsAsFactors = FALSE): arguments imply differing number of rows: 0, 1
 # }
 ```

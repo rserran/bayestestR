@@ -104,6 +104,17 @@ bayesfactor_parameters(
   verbose = TRUE
 )
 
+# S3 method for class 'inla'
+bayesfactor_parameters(
+  posterior,
+  prior = NULL,
+  direction = "two-sided",
+  null = 0,
+  iterations = 40000,
+  ...,
+  verbose = TRUE
+)
+
 # S3 method for class 'data.frame'
 bayesfactor_parameters(
   posterior,
@@ -201,6 +212,11 @@ bayesfactor_parameters(
   [`summary()`](https://rdrr.io/r/base/summary.html) are returned. Use
   `parameters` to select specific parameters for the output.
 
+- iterations:
+
+  Number of posterior draws for models of class `inla`. The same number
+  of draws is simulated from the priors.
+
 - rvar_col:
 
   A single character - the name of an `rvar` column in the data frame to
@@ -278,6 +294,15 @@ to match the `posterior`-type input:
   - If `prior` is set to `NULL`,
     [`unupdate()`](https://easystats.github.io/bayestestR/reference/unupdate.md)
     is called internally (not supported for `brmsfit_multiple` model).
+
+    - A special case is `brmsfit` model with fit with
+      `sample_prior = "yes"`: stored prior draws are used when they can
+      be matched to requested parameters. Note that Bayes factors are
+      *not* estimated for parameters with improper priors and the
+      overall intercept (see
+      [`brms::brm()`](https://paulbuerkner.com/brms/reference/brm.html)) -
+      which they shouldn't be estimated for anyway. (Not supported for
+      [`bayesfactor_restricted()`](https://easystats.github.io/bayestestR/reference/bayesfactor_restricted.md).)
 
 - **Output from a `{marginaleffects}` function** - `prior` should also
   be *an equivalent output* from a `{marginaleffects}` function based on
@@ -481,14 +506,6 @@ brms_model <- suppressWarnings(brm(extra ~ group + (1 | ID),
 #> Compiling Stan program...
 #> Start sampling
 bayesfactor_parameters(brms_model, verbose = FALSE)
-#> Bayes Factor (Savage-Dickey density ratio) 
-#> 
-#> Parameter   |    BF
-#> -------------------
-#> (Intercept) |  7.52
-#> group1      | 13.70
-#> 
-#> * Evidence Against The Null: 0
-#> 
+#> Error in stack.data.frame(samples): no vector columns were selected
 # }
 ```

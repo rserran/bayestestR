@@ -109,8 +109,17 @@ model), *mediator effect* (mean value of posterior samples from
 multiplication of the posterior samples from `mediator` of the outcome
 model and the posterior samples from `treatment` of the mediation model)
 and the total effect (mean value of sums of posterior samples used for
-the direct and indirect effect). The *proportion mediated* is the
-indirect effect divided by the total effect.
+the direct and indirect effect).
+
+The *proportion mediated* divides the indirect effect estimate by the
+total effect estimate. The reported credible interval has the width of
+the interval computed from the ratios of the posterior draws and is
+centered on the point estimate.
+
+Opposite signs for the direct and indirect effects can yield a
+proportion below 0% or above 100%. The interval can also extend outside
+this range when posterior draws of the total effect approach zero.
+Interpret the proportion alongside the direct and indirect effects.
 
 For all values, the 95% credible intervals are calculated by default.
 Use `ci` to calculate a different interval.
@@ -225,13 +234,17 @@ mediation(m2, centrality = "mean", ci = 0.95)
 #> 
 #> Effect                 | Estimate |          95% ETI
 #> ----------------------------------------------------
-#> Direct Effect (ADE)    |   -0.040 | [-0.127,  0.041]
+#> Direct Effect (ADE)    |   -0.040 | [-0.126,  0.046]
 #> Indirect Effect (ACME) |   -0.016 | [-0.040,  0.008]
-#> Mediator Effect        |   -0.240 | [-0.299, -0.182]
-#> Total Effect           |   -0.056 | [-0.144,  0.030]
+#> Mediator Effect        |   -0.240 | [-0.294, -0.187]
+#> Total Effect           |   -0.055 | [-0.144,  0.032]
 #> 
-#> Proportion mediated: 28.06% [-196.42%, 252.53%]
+#> Proportion mediated: 28.43% [-206.06%, 262.92%]
 #> 
+#> 
+#> The proportion mediated or its interval lies outside 0% to 100%. This
+#>   occurs when direct and indirect effects have opposite signs or when
+#>   uncertainty is high. The proportion mediated may not be meaningful.
 mediation(m3, centrality = "mean", ci = 0.95)
 #> # Causal Mediation Analysis for Stan Model
 #> 
@@ -248,6 +261,10 @@ mediation(m3, centrality = "mean", ci = 0.95)
 #> 
 #> Proportion mediated: 30.30% [-216.03%, 276.63%]
 #> 
+#> 
+#> The proportion mediated or its interval lies outside 0% to 100%. This
+#>   occurs when direct and indirect effects have opposite signs or when
+#>   uncertainty is high. The proportion mediated may not be meaningful.
 # }
 # \donttest{
 library(brms)
@@ -274,16 +291,16 @@ mediation(m4, treatment = "x", mediator = c("m1", "m2"))
 #> 
 #> Effect                           | Estimate |        95% ETI
 #> ------------------------------------------------------------
-#> Direct Effect (ADE)              |    0.198 | [0.025, 0.369]
-#> Indirect Effect (ACME): m1       |    0.310 | [0.199, 0.448]
-#> Indirect Effect (ACME): m2       |    0.170 | [0.088, 0.269]
-#> Indirect Effect (ACME): m1 -> m2 |    0.090 | [0.048, 0.149]
-#> Total Indirect Effect            |    0.575 | [0.424, 0.748]
-#> Mediator Effect: m1              |    0.666 | [0.507, 0.830]
-#> Mediator Effect: m2              |    0.436 | [0.287, 0.589]
-#> Total Effect                     |    0.774 | [0.566, 0.986]
+#> Direct Effect (ADE)              |    0.197 | [0.028, 0.369]
+#> Indirect Effect (ACME): m1       |    0.310 | [0.195, 0.445]
+#> Indirect Effect (ACME): m2       |    0.170 | [0.090, 0.273]
+#> Indirect Effect (ACME): m1 -> m2 |    0.090 | [0.049, 0.153]
+#> Total Indirect Effect            |    0.575 | [0.409, 0.754]
+#> Mediator Effect: m1              |    0.663 | [0.504, 0.824]
+#> Mediator Effect: m2              |    0.440 | [0.292, 0.583]
+#> Total Effect                     |    0.776 | [0.566, 0.979]
 #> 
-#> Proportion mediated: 74.28% [54.88%, 93.67%]
+#> Proportion mediated: 74.16% [55.06%, 93.25%]
 #> 
 # }
 ```

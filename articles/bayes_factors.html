@@ -5,12 +5,17 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <title>Bayes Factors • bayestestR</title>
+<!-- favicons --><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png">
+<link rel="icon" type="”image/svg+xml”" href="../favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<link rel="icon" sizes="any" href="../favicon.ico">
+<link rel="manifest" href="../site.webmanifest">
 <!-- katex math --><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous" onload="renderMathInElement(document.body);"></script><script src="../katex-auto.js"></script><script src="../lightswitch.js"></script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
-<script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/Roboto-0.4.10/font.css" rel="stylesheet">
-<link href="../deps/JetBrains_Mono-0.4.10/font.css" rel="stylesheet">
-<link href="../deps/Roboto_Slab-0.4.10/font.css" rel="stylesheet">
+<script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/Roboto-0.5.0/font.css" rel="stylesheet">
+<link href="../deps/JetBrains_Mono-0.5.0/font.css" rel="stylesheet">
+<link href="../deps/Roboto_Slab-0.5.0/font.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Bayes Factors">
@@ -23,7 +28,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">bayestestR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.20.0.8</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.20.0.24</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -49,7 +54,10 @@
     <li><a class="dropdown-item" href="../articles/region_of_practical_equivalence.html">Region of Practical Equivalence (ROPE)</a></li>
     <li><a class="dropdown-item" href="../articles/probability_of_direction.html">Probability of Direction (pd)</a></li>
     <li><a class="dropdown-item" href="../articles/bayes_factors.html">Bayes Factors (BF)</a></li>
+    <li><a class="dropdown-item" href="../articles/tests_overview.html">Overview of Indices and Tests by Hypothesis</a></li>
+    <li><a class="dropdown-item" href="../articles/non_bayesian_draws.html">Using bayestestR with Non-Bayesian Draws</a></li>
     <li><a class="dropdown-item" href="../articles/web_only/indicesEstimationComparison.html">Comparison of Point-Estimates</a></li>
+    <li><a class="dropdown-item" href="../articles/web_only/priorSensitivity.html">Sensitivity of Indices to the Prior</a></li>
     <li><a class="external-link dropdown-item" href="https://www.frontiersin.org/articles/10.3389/fpsyg.2019.02767/full">Comparison of Indices of Effect Existence</a></li>
     <li><a class="dropdown-item" href="../articles/mediation.html">Mediation Analysis: Direct and Indirect Effects</a></li>
   </ul>
@@ -149,20 +157,24 @@ probability of observing that datum were the hypothesis true (<span class="math 
 <em>likelihood</em>):<a class="footnote-ref" tabindex="0" data-bs-toggle="popover" data-bs-content="&lt;p&gt;normalized by the marginal probability of observing the
 data, &lt;span class=&quot;math inline&quot;&gt;P(\mathcal{D})&lt;/span&gt;, which we will
 soon see is often not needed.&lt;/p&gt;"><sup>1</sup></a></p>
-<p><span class="math display">P(\mathcal{H|D}) =
-\frac{P(\mathcal{D|H})\times P(\mathcal{H})}{P(\mathcal{D})}</span></p>
+<p><span class="math display">
+P(\mathcal{H|D}) = \frac{P(\mathcal{D|H})\times
+P(\mathcal{H})}{P(\mathcal{D})}
+</span></p>
 <p>Within this context, an hypothesis is formalized through the
 specification of an a-priori model: Priors on the parameters (<span class="math inline">\Theta</span>) that define the data generating
 process.</p>
 <p>If we have two hypothesis, we can find their posterior
 probability-odds as such:</p>
-<p><span class="math display">\underbrace{\frac{P(\mathcal{H}_1|\mathcal{D})}{P(\mathcal{H}_2|\mathcal{D})}}_{\text{Posterior
+<p><span class="math display">
+\underbrace{\frac{P(\mathcal{H}_1|\mathcal{D})}{P(\mathcal{H}_2|\mathcal{D})}}_{\text{Posterior
 Odds}} =
 \underbrace{\frac{P(\mathcal{D}|\mathcal{H}_1)}{P(\mathcal{D}|\mathcal{H}_2)}}_{\text{Likelihood
 Ratio}}
 \times
 \underbrace{\frac{P(\mathcal{H}_1)}{P(\mathcal{H}_2)}}_{\text{Prior
-Odds}}</span></p>
+Odds}}
+</span></p>
 <p>Where the <em>likelihood ratio</em> (the middle term) is the
 <strong><em>Bayes factor</em></strong> - it is the
 <strong><em>factor</em></strong> by which some <strong>prior
@@ -179,14 +191,17 @@ observed data under each of the two hypotheses</strong>: (In some
 contexts, these probabilities are also called <em>marginal
 likelihoods</em>.)</li>
 </ul>
-<p><span class="math display">BF_{12}=\frac{P(\mathcal{D}|\mathcal{H}_1)}{P(\mathcal{D}|\mathcal{H}_2)}</span></p>
+<p><span class="math display">
+BF_{12}=\frac{P(\mathcal{D}|\mathcal{H}_1)}{P(\mathcal{D}|\mathcal{H}_2)}
+</span></p>
 <ul>
 <li>As <strong>the degree of shift in prior beliefs</strong> about the
 relative credibility of two hypotheses (since they can be computed by
 dividing posterior odds by prior odds).</li>
 </ul>
-<p><span class="math display">BF_{12}=\frac{\text{Posterior
-Odds}_{12}}{\text{Prior Odds}_{12}}</span></p>
+<p><span class="math display">
+BF_{12}=\frac{\text{Posterior Odds}_{12}}{\text{Prior Odds}_{12}}
+</span></p>
 <p><a href="https://easystats.github.io/bayestestR/">bayestestR</a> provides functions for computing Bayes
 factors in two different contexts:</p>
 <ul>
@@ -238,7 +253,7 @@ hypothesis that the difference, if it exists, is probably no more than
 about 5 point in either direction.</li>
 </ul>
 <p>Let’s plot these:</p>
-<p><img src="bayes_factors_files/figure-html/unnamed-chunk-2-1.png" class="r-plt" alt="" width="100%"></p>
+<p><img src="bayes_factors_files/figure-html/unnamed-chunk-2-1.png" class="r-plt" alt="Three stacked panels showing priors on the difference in IQ. H0 is a point mass at 0, H1 is a normal density centered at 20 with SD 10, and H2 is a normal density centered at 0 with SD 5." width="100%"></p>
 <p>We can build models with these different priors with
 <a href="https://github.com/paul-buerkner/brms" class="external-link">brms</a> or <a href="https://mc-stan.org/rstanarm/" class="external-link">rstanarm</a>:<a class="footnote-ref" tabindex="0" data-bs-toggle="popover" data-bs-content="&lt;p&gt;We will be using &lt;a href=&quot;https://mc-stan.org/rstanarm/&quot; class=&quot;external-link&quot;&gt;rstanarm&lt;/a&gt; throughout this
 vignette, but &lt;code&gt;bayestestR&lt;/code&gt; also supports &lt;a href=&quot;https://github.com/paul-buerkner/brms&quot; class=&quot;external-link&quot;&gt;brms&lt;/a&gt;,
@@ -347,10 +362,10 @@ comparisons:</p>
 <p>Overall, we can see that both models that allow for some non-0
 difference are much more supported by the data compared to the
 0-difference model. Let’s take a look at the data:</p>
-<p><img src="bayes_factors_files/figure-html/unnamed-chunk-7-1.png" class="r-plt" alt="" width="100%"></p>
+<p><img src="bayes_factors_files/figure-html/unnamed-chunk-7-1.png" class="r-plt" alt="Violin and dot plot of kids' IQ scores by whether the mother completed high school (no or yes), with a box plot nudged beside each violin." width="100%"></p>
 <p>And indeed both models 1 and 2’s posteriors reflect this
 difference:</p>
-<p><img src="bayes_factors_files/figure-html/unnamed-chunk-8-1.png" class="r-plt" alt="" width="100%"></p>
+<p><img src="bayes_factors_files/figure-html/unnamed-chunk-8-1.png" class="r-plt" alt="Two stacked panels, Model 1 and Model 2, each showing the posterior density of the group difference with its HDI shaded. The two posteriors look very similar." width="100%"></p>
 <p>Note that these posterior distributions are <em>very</em> similar,
 but BFs do not compare posterior models - only <em>a-priori</em>
 models!</p>
@@ -456,7 +471,7 @@ models.</p>
 <div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="fu"><a href="../reference/hdi.html">hdi</a></span><span class="op">(</span><span class="va">ppp</span><span class="op">$</span><span class="va">mom_hsyes</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/coord_cartesian.html" class="external-link">coord_cartesian</a></span><span class="op">(</span>xlim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">20</span>, <span class="fl">20</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<p><img src="bayes_factors_files/figure-html/unnamed-chunk-11-1.png" class="r-plt" alt="" width="100%"></p>
+<p><img src="bayes_factors_files/figure-html/unnamed-chunk-11-1.png" class="r-plt" alt="Posterior density of the group difference from the model-averaged posterior, with its HDI shaded and the x axis limited to -20 to 20." width="100%"></p>
 <p>This looks a lot like the posterior obtained from the second model,
 which shouldn’t be surprising since about 80% of the averaged posterior
 comes from the second model.</p>
@@ -484,8 +499,10 @@ Rouder, 2011)</span>.</p>
 <p>For example, we can impose an <em>additional</em> order restriction
 that the difference <em>must be positive</em>, which we can write like
 this (if we had to):</p>
-<p><span class="math display">\mathcal{H}_{2r}: \theta \sim Normal(0,
-5^2)\begin{bmatrix} \infty \\ 0 \end{bmatrix}</span></p>
+<p><span class="math display">
+\mathcal{H}_{2r}: \theta \sim Normal(0, 5^2)\begin{bmatrix} \infty \\ 0
+\end{bmatrix}
+</span></p>
 <p>By testing the probabilities of these restrictions on prior and
 posterior samples, we can see how the probabilities of the restricted
 distributions <em>change</em> after observing the data - <a href="#bf-definitions">this change is a Bayes factor</a>. These can be
@@ -527,7 +544,8 @@ un-restricted model and the “positive” model.</p>
 <p>Again, we can use the transitive properties of Bayes factors to find
 the BF comparing <span class="math inline">\mathcal{H}_{2r}</span> and
 <span class="math inline">\mathcal{H}_0</span>:</p>
-<p><span class="math display">\begin{align}
+<p><span class="math display">
+\begin{align}
 BF_{2r,0} &amp; = BF_{2,0} \times BF_{2r,2} \\
 &amp; =
 \frac{P(\mathcal{D}|\mathcal{H}_{2})}{P(\mathcal{D}|\mathcal{H}_0)}
@@ -535,7 +553,8 @@ BF_{2r,0} &amp; = BF_{2,0} \times BF_{2r,2} \\
 \frac{P(\mathcal{D}|\mathcal{H}_{2r})}{P(\mathcal{D}|\mathcal{H}_2)} \\
 &amp; =
 \frac{P(\mathcal{D}|\mathcal{H}_{2r})}{P(\mathcal{D}|\mathcal{H}_0)}
-\end{align}</span></p>
+\end{align}
+</span></p>
 <div class="sourceCode" id="cb28"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">BF_2.0</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">as.numeric</a></span><span class="op">(</span><span class="va">bfs</span><span class="op">)</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span></span>
 <span><span class="va">BF_2r.2</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">as.numeric</a></span><span class="op">(</span><span class="va">bf_rstr</span><span class="op">)</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span></span>
@@ -619,7 +638,8 @@ is for two <em>complementary</em> opposing one-sided hypotheses <span class="cit
 <p>For example, we can compare <span class="math inline">\mathcal{H}_{+}: \theta &gt; 0</span> - <em>the
 difference is positive</em> to <span class="math inline">\mathcal{H}_{-}: \theta &lt; 0</span>: <em>the
 difference is negative</em>:</p>
-<p><span class="math display">\begin{align}
+<p><span class="math display">
+\begin{align}
 BF_{+,-} &amp; = BF_{+,0} \times BF_{0,-} \\
 &amp; =
 \frac{P(\mathcal{D}|\mathcal{H}_{+})}{P(\mathcal{D}|\mathcal{H}_0)}
@@ -627,7 +647,8 @@ BF_{+,-} &amp; = BF_{+,0} \times BF_{0,-} \\
 \frac{P(\mathcal{D}|\mathcal{H}_{0})}{P(\mathcal{D}|\mathcal{H}_-)} \\
 &amp; =
 \frac{P(\mathcal{D}|\mathcal{H}_{+})}{P(\mathcal{D}|\mathcal{H}_{-})}
-\end{align}</span></p>
+\end{align}
+</span></p>
 <div class="sourceCode" id="cb36"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">bf_div</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/bayesfactor_restricted.html">bayesfactor_restricted</a></span><span class="op">(</span></span>
 <span>  posterior <span class="op">=</span> <span class="va">disgust_means</span>,</span>
@@ -682,23 +703,28 @@ other values is 1. However, the <em>density</em> of the null can be
 non-zero, and it is this density that quantifies the credibility of the
 null hypothesis. This means that the prior <em>odds</em> of the null vs
 the alternative are:</p>
-<p><span class="math display">\text{Prior Odds} = \frac{P(\theta \neq
-\theta_0)}{P(\theta=\theta_0)} = \frac{1}{P(\theta=\theta_0)}</span></p>
+<p><span class="math display">
+\text{Prior Odds} = \frac{P(\theta \neq \theta_0)}{P(\theta=\theta_0)} =
+\frac{1}{P(\theta=\theta_0)}
+</span></p>
 <p>Likewise, the posterior odds of the null vs the alternative are:</p>
-<p><span class="math display">\text{Posterior Odds} = \frac{P(\theta
-\neq \theta_0 \mid \mathcal{D})}{P(\theta=\theta_0 \mid \mathcal{D})}
+<p><span class="math display">
+\text{Posterior Odds} = \frac{P(\theta \neq \theta_0 \mid
+\mathcal{D})}{P(\theta=\theta_0 \mid \mathcal{D})}
 = \frac{1}{P(\theta=\theta_0 \mid \mathcal{D})} \\
 </span></p>
 <p>Recall that a Bayes factor can be thought of as the degree of shift
 in the relative credibility of two hypotheses from the prior model to
 the posterior model:</p>
-<p><span class="math display">\begin{align}
+<p><span class="math display">
+\begin{align}
 BF_{10} &amp; = \frac{\text{Posterior Odds}_{10}}{\text{Prior
 Odds}_{10}}
 = \frac{\frac{1}{P(\theta=\theta_0 \mid
 \mathcal{D})}}{\frac{1}{P(\theta=\theta_0)}} = \\
 &amp; = \frac{P(\theta=\theta_0)}{P(\theta=\theta_0 \mid \mathcal{D})}
-\end{align}</span></p>
+\end{align}
+</span></p>
 <p>In other words, it is sufficient to compare the density of the null
 under the prior distribution (<span class="math inline">P(\theta=\theta_0)</span>) with the density of the
 null under posterior distribution (<span class="math inline">P(\theta=\theta_0 \mid \mathcal{D})</span>) to
@@ -867,7 +893,7 @@ this interval has increased (and likewise the credibility of all the
 values outside this interval has decreased):</p>
 <div class="sourceCode" id="cb53"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">my_first_si</span><span class="op">)</span></span></code></pre></div>
-<p><img src="bayes_factors_files/figure-html/unnamed-chunk-29-1.png" class="r-plt" alt="" width="100%"></p>
+<p><img src="bayes_factors_files/figure-html/unnamed-chunk-29-1.png" class="r-plt" alt="Plot of the prior and posterior densities of the group difference with the BF = 1 support interval shaded in blue. The interval excludes 0." width="100%"></p>
 <p>We can also see the this support interval excludes the point null (0)
 - whose credibility we’ve already seen has decreased by the observed
 data. This emphasizes the relationship between the support interval and

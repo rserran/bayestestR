@@ -5,12 +5,17 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <title>2. Confirmation of Bayesian skills • bayestestR</title>
+<!-- favicons --><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png">
+<link rel="icon" type="”image/svg+xml”" href="../favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<link rel="icon" sizes="any" href="../favicon.ico">
+<link rel="manifest" href="../site.webmanifest">
 <!-- katex math --><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous" onload="renderMathInElement(document.body);"></script><script src="../katex-auto.js"></script><script src="../lightswitch.js"></script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
-<script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/Roboto-0.4.10/font.css" rel="stylesheet">
-<link href="../deps/JetBrains_Mono-0.4.10/font.css" rel="stylesheet">
-<link href="../deps/Roboto_Slab-0.4.10/font.css" rel="stylesheet">
+<script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/Roboto-0.5.0/font.css" rel="stylesheet">
+<link href="../deps/JetBrains_Mono-0.5.0/font.css" rel="stylesheet">
+<link href="../deps/Roboto_Slab-0.5.0/font.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="2. Confirmation of Bayesian skills">
@@ -23,7 +28,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">bayestestR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.20.0.8</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.20.0.24</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -49,7 +54,10 @@
     <li><a class="dropdown-item" href="../articles/region_of_practical_equivalence.html">Region of Practical Equivalence (ROPE)</a></li>
     <li><a class="dropdown-item" href="../articles/probability_of_direction.html">Probability of Direction (pd)</a></li>
     <li><a class="dropdown-item" href="../articles/bayes_factors.html">Bayes Factors (BF)</a></li>
+    <li><a class="dropdown-item" href="../articles/tests_overview.html">Overview of Indices and Tests by Hypothesis</a></li>
+    <li><a class="dropdown-item" href="../articles/non_bayesian_draws.html">Using bayestestR with Non-Bayesian Draws</a></li>
     <li><a class="dropdown-item" href="../articles/web_only/indicesEstimationComparison.html">Comparison of Point-Estimates</a></li>
+    <li><a class="dropdown-item" href="../articles/web_only/priorSensitivity.html">Sensitivity of Indices to the Prior</a></li>
     <li><a class="external-link dropdown-item" href="https://www.frontiersin.org/articles/10.3389/fpsyg.2019.02767/full">Comparison of Indices of Effect Existence</a></li>
     <li><a class="dropdown-item" href="../articles/mediation.html">Mediation Analysis: Direct and Indirect Effects</a></li>
   </ul>
@@ -277,7 +285,7 @@ is one exception: pizza charts.</p>
 <p>It is an intuitive way of interpreting the strength of evidence
 provided by BFs as an amount of surprise.</p>
 <div class="figure" style="text-align: center">
-<img src="../reference/figures/LetsPokeAPizza.jpg" class="r-plt" alt="Wagenmakers' pizza poking analogy. From the great  blog." width="80%"><p class="caption">
+<img src="../reference/figures/LetsPokeAPizza.jpg" class="r-plt" alt="Six-panel comic of a cartoon pizza chef explaining a Bayes factor of 3:1 as a pizza with three parts pepperoni and one part mozzarella. It asks how surprised you would be by a blind poke that hits mozzarella." width="80%"><p class="caption">
 Wagenmakers’ pizza poking analogy. From the great
 &lt;www.bayesianspectacles.org&gt; blog.
 </p>
@@ -290,7 +298,7 @@ install it by running <code>install.packages("see")</code>):</p>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="fu"><a href="../reference/bayesfactor_models.html">bayesfactor_models</a></span><span class="op">(</span><span class="va">result</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://easystats.github.io/see/reference/scale_color_pizza.html" class="external-link">scale_fill_pizza</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<p><img src="example2_files/figure-html/unnamed-chunk-7-1.png" class="r-plt" alt="" width="100%"></p>
+<p><img src="example2_files/figure-html/unnamed-chunk-7-1.png" class="r-plt" alt="Pizza plot, a pie chart with a slice for the alternative model and a slice for the null model, sized by their posterior probabilities. Slices use pizza topping colors." width="100%"></p>
 <p>So, after seeing this pizza, how much would you be surprised by the
 outcome of a blinded poke?</p>
 </div>
@@ -327,7 +335,7 @@ then visualise the observations and the distribution of the
 <span>  <span class="fu"><a href="https://easystats.github.io/see/reference/geom_violindot.html" class="external-link">geom_violindot</a></span><span class="op">(</span>fill_dots <span class="op">=</span> <span class="st">"black"</span>, size_dots <span class="op">=</span> <span class="fl">1</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://easystats.github.io/see/reference/scale_color_material.html" class="external-link">scale_fill_material</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://easystats.github.io/see/reference/theme_modern.html" class="external-link">theme_modern</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<p><img src="example2_files/figure-html/unnamed-chunk-8-1.png" class="r-plt" alt="" width="100%"></p>
+<p><img src="example2_files/figure-html/unnamed-chunk-8-1.png" class="r-plt" alt="Violin and dot plot of Sepal.Width for versicolor and virginica, with one colored half violin and black dots for the observations per species. Virginica appears to have slightly wider sepals." width="100%"></p>
 <p>It <em>seems</em> (visually) that <em>virgnica</em> flowers have, on
 average, a slightly higher width of sepals. Let’s assess this difference
 statistically by using the <code><a href="https://rdrr.io/pkg/BayesFactor/man/ttestBF.html" class="external-link">ttestBF()</a></code> function in the
@@ -404,7 +412,7 @@ package.</p>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html" class="external-link">geom_line</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">ylab</a></span><span class="op">(</span><span class="st">"Probability of being virginica"</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://easystats.github.io/see/reference/theme_modern.html" class="external-link">theme_modern</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<p><img src="example2_files/figure-html/unnamed-chunk-12-1.png" class="r-plt" alt="" width="100%"></p>
+<p><img src="example2_files/figure-html/unnamed-chunk-12-1.png" class="r-plt" alt="Line plot of the predicted probability of being virginica against Sepal.Width, with a grey ribbon for the interval around the predictions." width="100%"></p>
 </div>
 <div class="section level3">
 <h3 id="performance-and-parameters">Performance and Parameters<a class="anchor" aria-label="anchor" href="#performance-and-parameters"></a>
@@ -446,7 +454,7 @@ distribution using our old pal <code><a href="../reference/describe_posterior.ht
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://easystats.github.io/see/" class="external-link">see</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="fu"><a href="../reference/rope.html">rope</a></span><span class="op">(</span><span class="va">result</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<p><img src="example2_files/figure-html/unnamed-chunk-16-1.png" class="r-plt" alt="" width="100%"></p>
+<p><img src="example2_files/figure-html/unnamed-chunk-16-1.png" class="r-plt" alt="Density plot of the posterior distribution of the correlation between Sepal.Width and Sepal.Length with the ROPE range shaded." width="100%"></p>
 </div>
 <div class="section level3">
 <h3 id="diagnostic-indices">Diagnostic Indices<a class="anchor" aria-label="anchor" href="#diagnostic-indices"></a>

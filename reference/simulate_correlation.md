@@ -71,12 +71,12 @@ summary(lm(V2 ~ V1, data = data))
 #> lm(formula = V2 ~ V1, data = data)
 #> 
 #> Residuals:
-#>      Min       1Q   Median       3Q      Max 
-#> -2.07226 -0.65675  0.06411  0.55903  1.91733 
+#>     Min      1Q  Median      3Q     Max 
+#> -1.6982 -0.5920 -0.1557  0.4463  2.0507 
 #> 
 #> Coefficients:
 #>               Estimate Std. Error t value Pr(>|t|)    
-#> (Intercept) -1.630e-17  8.704e-02   0.000        1    
+#> (Intercept) -9.256e-18  8.704e-02   0.000        1    
 #> V1           5.000e-01  8.748e-02   5.715 1.18e-07 ***
 #> ---
 #> Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
@@ -112,7 +112,7 @@ summary(lm(V2 ~ V1, data = data))
 #> 
 #> Residuals:
 #>     Min      1Q  Median      3Q     Max 
-#> -3.9102 -1.1127  0.1926  1.0654  4.0502 
+#> -2.6832 -1.1611  0.1376  0.8886  3.1743 
 #> 
 #> Coefficients:
 #>             Estimate Std. Error t value Pr(>|t|)    
@@ -149,12 +149,12 @@ summary(lm(y ~ x1, data = data))
 #> 
 #> Residuals:
 #>      Min       1Q   Median       3Q      Max 
-#> -2.03979 -0.76880  0.00892  0.65430  2.51668 
+#> -2.11776 -0.71943  0.07736  0.51453  2.29823 
 #> 
 #> Coefficients:
-#>               Estimate Std. Error t value Pr(>|t|)  
-#> (Intercept) -1.344e-17  9.848e-02   0.000    1.000  
-#> x1           2.000e-01  9.897e-02   2.021    0.046 *
+#>              Estimate Std. Error t value Pr(>|t|)  
+#> (Intercept) 4.230e-17  9.848e-02   0.000    1.000  
+#> x1          2.000e-01  9.897e-02   2.021    0.046 *
 #> ---
 #> Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 #> 
@@ -171,7 +171,7 @@ round(c(mean(data$V1), sd(data$V1)), 1)
 #> [1] 0 1
 diff(t.test(data$V1 ~ data$V0)$estimate)
 #> mean in group 1 
-#>     -0.01258664 
+#>       0.1139629 
 summary(lm(V1 ~ V0, data = data))
 #> 
 #> Call:
@@ -179,16 +179,16 @@ summary(lm(V1 ~ V0, data = data))
 #> 
 #> Residuals:
 #>      Min       1Q   Median       3Q      Max 
-#> -2.12175 -0.65540 -0.00629  0.64596  2.13434 
+#> -2.17743 -0.69849 -0.00745  0.63444  2.07866 
 #> 
 #> Coefficients:
-#>              Estimate Std. Error t value Pr(>|t|)
-#> (Intercept)  0.006293   0.261668   0.024    0.981
-#> V01         -0.012587   0.370055  -0.034    0.973
+#>             Estimate Std. Error t value Pr(>|t|)
+#> (Intercept) -0.06458    0.28061  -0.230    0.820
+#> V01          0.11396    0.37277   0.306    0.762
 #> 
-#> Residual standard error: 1.013 on 28 degrees of freedom
-#> Multiple R-squared:  4.132e-05,  Adjusted R-squared:  -0.03567 
-#> F-statistic: 0.001157 on 1 and 28 DF,  p-value: 0.9731
+#> Residual standard error: 1.012 on 28 degrees of freedom
+#> Multiple R-squared:  0.003327,   Adjusted R-squared:  -0.03227 
+#> F-statistic: 0.09346 on 1 and 28 DF,  p-value: 0.7621
 #> 
 summary(glm(V0 ~ V1, data = data, family = "binomial"))
 #> 
@@ -196,17 +196,17 @@ summary(glm(V0 ~ V1, data = data, family = "binomial"))
 #> glm(formula = V0 ~ V1, family = "binomial", data = data)
 #> 
 #> Coefficients:
-#>               Estimate Std. Error z value Pr(>|z|)
-#> (Intercept)  7.684e-17  3.652e-01   0.000    1.000
-#> V1          -1.313e-02  3.730e-01  -0.035    0.972
+#>             Estimate Std. Error z value Pr(>|z|)
+#> (Intercept)   0.2692     0.3691   0.729    0.466
+#> V1            0.1192     0.3780   0.315    0.752
 #> 
 #> (Dispersion parameter for binomial family taken to be 1)
 #> 
-#>     Null deviance: 41.589  on 29  degrees of freedom
-#> Residual deviance: 41.588  on 28  degrees of freedom
-#> AIC: 45.588
+#>     Null deviance: 41.054  on 29  degrees of freedom
+#> Residual deviance: 40.954  on 28  degrees of freedom
+#> AIC: 44.954
 #> 
-#> Number of Fisher Scoring iterations: 3
+#> Number of Fisher Scoring iterations: 4
 #> 
 
 # Difference --------------------------------
