@@ -9,13 +9,47 @@
   interval (#719). `spi()` is no longer an S3 generic, so its methods (such as
   `spi.numeric()`) are gone.
 
+* `bayesian_as_frequentist()` with `REML = FALSE` returned a REML fit for models
+  refit with `lme4::lmer()` or `gamm4::gamm4()`. It now returns a maximum
+  likelihood fit.
+
 ## Changes
+
+* New vignette "Using bayestestR with Non-Bayesian Draws". It shows `eti()`,
+  `hdi()`, `describe_posterior()` and `equivalence_test()` on bootstrap draws
+  and simulated draws (#316).
+
+* New web-only article "Sensitivity of Indices to the Prior". It shows with a
+  closed-form normal model how the prior location and scale change `pd`, the
+  percentage in the ROPE and the Bayes factor (#437).
+
+* New function `p_wald()`, the posterior-based Wald-type statistic of Liu et al.
+  (2022) to test point null values of one or several parameters (#360).
+
+* The package license changed from GPL-3 to MIT (#368).
+
+* `bayesfactor_parameters()` reuses stored `brmsfit` prior draws when they
+  cover all requested parameters and `prior = NULL` (#650).
+
+* `estimate_density()` with the default kernel method, and the functions that
+  use it (such as `map_estimate()`, `p_map()` and `describe_posterior()`), are
+  faster for long posteriors. `density()` no longer deparses the posterior
+  samples.
+
+* `hdi()`, `eti()`, `bci()`, `ci()`, `si()`, `rope()`, `equivalence_test()` and
+  `sexit()` now stop with an informative error for `ci = NULL`, instead of
+  failing with an obscure message. `describe_posterior(ci = NULL)` continues
+  to skip the intervals (easystats/easystats#328).
+
+* `hdi()` gains a method for `density` objects (see `stats::density()`) (#433).
+
+* `diagnostic_draws()` now supports `CmdStanMCMC` models (#762).
 
 * The `bayesfactor_models()` methods for `brmsfit`, `stanreg`, `stanfit`, and
   `CmdStanFit` models gain a `bridge_options` argument. It is a named list of
-  arguments for `bridgesampling::bridge_sampler()`. If `repetitions` is
-  larger than 1, `bayesfactor_models()` uses the median of the repeated log
-  marginal likelihood estimates (#574).
+  arguments for `bridgesampling::bridge_sampler()`. If `repetitions` is larger
+  than 1, `bayesfactor_models()` uses the median of the repeated log marginal
+  likelihood estimates (#574).
 
 * `hdi()` gains a `method` argument. `method = "samples"` (default) keeps
   the current algorithm, and `method = "density"` uses the SPIn algorithm of
@@ -24,29 +58,65 @@
   not only for some model classes. Like `method = "samples"`,
   `method = "density"` drops missing values, where `spi()` failed on them.
 
-## Bug fixes
-
 * `bayesfactor()` now passes `verbose` to `bayesfactor_models()` (#743).
 
 * `mediation()` now supports *brms* models with more than one mediator, in
   parallel or in series. For models with more than two model formulas,
   `treatment` and `mediator` must be specified (#475, #586).
 
-## Bug fixes
+* `bayesian_as_frequentist()` now extracts *brms* `shape` and `phi`
+  formulas as `dispformula`.
 
 * `mediation()` now gives informative errors for unsupported input, such as
   more than one centrality index, or more than two model formulas for
   *rstanarm* models.
 
-* `bayesian_as_frequentist()` now drops the same rows with missing values as
-  *brms* when `data` is given for multivariate models.
+* `mediation()` no longer recommends rescaling predictors when a mediator or
+  outcome uses a binomial model (#431).
 
 * If `bayesian_as_frequentist()` cannot refit a model, the error message now
   includes the reason.
 
-* `bayesian_as_frequentist()` with `REML = FALSE` returned a REML fit for models
-  refit with `lme4::lmer()` or `gamm4::gamm4()`. It now returns a maximum
-  likelihood fit.
+## Bug fixes
+
+* The printed output of `describe_posterior()`, `bayesfactor_parameters()` and
+  related functions for models with several responses (multivariate *brms*
+  models, or the response levels of categorical *brms* models) shows the
+  response in a `Response` column of one table. Before, the output was split
+  into one table per response: the first table had the response in parentheses
+  after its caption, and the other tables were titled "Fixed effects".
+
+* `hdi()`, `eti()`, `bci()`, `ci()`, `rope()`, `equivalence_test()`,
+  `estimate_density()` and `describe_posterior()` pooled all columns of a
+  matrix of posterior draws into one distribution. `describe_posterior()`
+  returned a table that mixed rows of different parameters. Matrices are now
+  handled like data frames, with one result per column. `p_direction()`,
+  `p_map()`, `p_significance()` and `map_estimate()` also treat matrices like
+  data frames, so their parameter names are the column names.
+
+* `overlap()` extended each density estimate beyond its own range as a
+  constant, so samples with different ranges got an inflated overlap that
+  could exceed 1 (e.g. 1.13 for `overlap(41:60, 1:20)`). Densities are now
+  zero outside their estimated range.
+
+* Fixed an issue in `estimate_density()` where confidence intervals for kernel
+  density estimates were calculated using one-sided instead of two-sided normal
+  quantiles.
+
+* `bayesian_as_frequentist()` now drops the same rows with missing values as
+  *brms* when `data` is given for multivariate models.
+
+* `bayesian_as_frequentist()` refit *brms* models with family `negbinomial()`
+  as `glmmTMB::nbinom1()` models, which have another variance function, so the
+  estimates were wrong. These models are now refit with `glmmTMB::nbinom2()`,
+  the same parameterization as in *brms*.
+
+* `bayesian_as_frequentist()` silently used REML for models without random
+  effects or smooth terms that are refit with `glmmTMB::glmmTMB()`, such as
+  *brms* `Beta()` or `negbinomial()` models, although the `REML` argument is
+  documented only for mixed models. These models are now refit by maximum
+  likelihood, so their estimates change. `glmmTMB()` refits of models with
+  random effects or smooth terms still use `REML`.
 
 * `rope()` gave wrong results for multivariate *brms* models with addition
   terms such as `resp_weights()`, a transformed response, or a response that

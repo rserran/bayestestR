@@ -538,6 +538,9 @@ estimate_density.bcplm <- estimate_density.mcmc
 estimate_density.BGGM <- estimate_density.mcmc
 
 #' @export
+estimate_density.inla <- estimate_density.mcmc
+
+#' @export
 estimate_density.mcmc.list <- estimate_density.mcmc
 
 
@@ -650,15 +653,17 @@ density_at <- function(posterior, x, precision = 2^10, method = "kernel", ...) {
   dots[c("effects", "component", "parameters")] <- NULL
 
   # Get the kernel density estimation (KDE)
+  # `x` is passed as a symbol. `density()` deparses its first argument, which is
+  # slow when the whole posterior is inlined in the call.
   my_args <- c(dots, list(
-    x = x,
+    x = quote(x),
     n = precision,
     bw = bw,
     from = x_range[1],
     to = x_range[2]
   ))
   fun <- get("density", asNamespace("stats"))
-  kde <- suppressWarnings(do.call("fun", my_args))
+  kde <- suppressWarnings(do.call(fun, my_args, envir = environment()))
   my_df <- as.data.frame(kde)
 
   # Get CI (https://bookdown.org/egarpor/NP-UC3M/app-kde-ci.html)
@@ -669,7 +674,7 @@ density_at <- function(posterior, x, precision = 2^10, method = "kernel", ...) {
     # Estimate the SD
     sd_kde <- sqrt(my_df$y * Rk / (length(x) * h))
     # CI with estimated variance
-    z_alpha <- stats::qnorm(ci)
+    z_alpha <- stats::qnorm((1 + ci) / 2)
     my_df$CI_low <- my_df$y - z_alpha * sd_kde
     my_df$CI_high <- my_df$y + z_alpha * sd_kde
   }

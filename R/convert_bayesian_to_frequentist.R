@@ -15,9 +15,10 @@
 #'   `y | mi()`.
 #' @param REML For mixed effects, should models be estimated using
 #'   restricted maximum likelihood (REML) (`TRUE`, default) or maximum
-#'   likelihood (`FALSE`)? This has no effect on refits with `lme4::glmer()`, or
-#'   with `glmmTMB::glmmTMB()` when `lme4::glmer()` fails. Those always use
-#'   maximum likelihood.
+#'   likelihood (`FALSE`)? This has no effect on models with neither random
+#'   effects nor smooth terms, on refits with `lme4::glmer()`, or on refits with
+#'   `glmmTMB::glmmTMB()` when `lme4::glmer()` fails. Those always use maximum
+#'   likelihood.
 #' @param response For multivariate *brms* models, the name of the one response
 #'   to convert, as returned by `names(insight::find_formula(model))`. Other
 #'   models ignore `response`.
@@ -127,7 +128,7 @@ convert_bayesian_as_frequentist <- function(
       model_family <- .safe(switch(model_family$family,
         beta = glmmTMB::beta_family(link = model_family$link),
         beta_binomial = glmmTMB::betabinomial(link = model_family$link),
-        negbinomial = glmmTMB::nbinom1(link = model_family$link),
+        negbinomial = glmmTMB::nbinom2(link = model_family$link),
         lognormal = glmmTMB::lognormal(link = model_family$link),
         student = glmmTMB::t_family(link = model_family$link),
         get(model_family$family)(link = model_family$link)
@@ -172,6 +173,13 @@ convert_bayesian_as_frequentist <- function(
     cond_formula <- .rebuild_cond_formula(formula)
     dispformula <- formula$dispersion
     if (is.null(dispformula)) dispformula <- formula$sigma
+    # brms `shape` (negbinomial) and `phi` (beta, beta_binomial) are glmmTMB's
+    # dispersion parameter, both with a log link by default. Not for Gamma(),
+    # whose brms `shape` is the inverse of glmmTMB's dispersion.
+    if (is.null(dispformula) && (info$is_negbin || info$is_beta || info$is_betabinomial)) {
+      dispformula <- formula$shape
+      if (is.null(dispformula)) dispformula <- formula$phi
+    }
     if (is.null(dispformula)) dispformula <- ~1
 
     ziformula <- formula$zero_inflated
@@ -185,7 +193,9 @@ convert_bayesian_as_frequentist <- function(
         dispformula = dispformula,
         family = family,
         data = data,
-        REML = REML
+        # REML only applies to random effects (glmmTMB fits smooth terms as
+        # random effects); without them, use ML
+        REML = REML && (info$is_mixed || info$is_gam)
       ),
       error = function(e) e
     )
